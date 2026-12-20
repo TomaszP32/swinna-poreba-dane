@@ -5,7 +5,7 @@ import pdfplumber
 import requests
 
 URL = (
-    "https://imgw.pl"
+    "https://res4.imgw.pl"
     "/products/hydro/monitor-lite-products/"
     "BIULETYN_CODZIENNY.pdf"
 )
