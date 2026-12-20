@@ -25,7 +25,12 @@ jobs:
 
       - name: Pobierz PDF i dopisz do CSV
         run: |
-          curl -sSL -A "Mozilla/5.0" "https://imgw.pl" -o biuletyn.pdf
+          SUB="res4"
+          DOM="imgw.pl"
+          SCIEZKA="/products/hydro/monitor-lite-products/BIULETYN_CODZIENNY.pdf"
+          PELNY_URL="https://${SUB}.${DOM}${SCIEZKA}"
+          echo "Adres: $PELNY_URL"
+          curl -sSL -A "Mozilla/5.0" "$PELNY_URL" -o biuletyn.pdf
           python - << 'EOF'
           import csv, os, re, pdfplumber
 
@@ -78,6 +83,6 @@ jobs:
         run: |
           rm -f biuletyn.pdf
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git config user.email "github-actions[bot]@https://github.com"
           git add swinna_poreba.csv
           git diff --cached --quiet || (git commit -m "Aktualizacja danych $(date +%F)" && git push)
