@@ -21,8 +21,11 @@ HEADERS = [
 
 
 def pobierz_dane():
-    resp = requests.get(URL, timeout=30)
+    resp = requests.get(URL, headers={"User-Agent": "Mozilla/5.0"}, timeout=30)
     resp.raise_for_status()
+    if not resp.content.startswith(b"%PDF"):
+        raise ValueError(f"To nie PDF: {resp.status_code} {resp.content[:200]!r}")
+
     with open(PDF_PATH, "wb") as f:
         f.write(resp.content)
 
