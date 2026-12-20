@@ -4,11 +4,9 @@ import re
 import pdfplumber
 import requests
 
-URL = (
-    "https://res4.imgw.pl"
-    "/products/hydro/monitor-lite-products/"
-    "BIULETYN_CODZIENNY.pdf"
-)
+HOST = "res4" + ".imgw.pl"
+PATH = "/products/hydro/monitor-lite-products/BIULETYN_CODZIENNY.pdf"
+URL = "https://" + HOST + PATH
 PDF_PATH = "biuletyn.pdf"
 CSV_PATH = "swinna_poreba.csv"
 HEADERS = [
