@@ -21,6 +21,7 @@ HEADERS = [
 
 
 def pobierz_dane():
+    print("Pobieram z:", URL)
     resp = requests.get(URL, headers={"User-Agent": "Mozilla/5.0"}, timeout=30)
     resp.raise_for_status()
     if not resp.content.startswith(b"%PDF"):
